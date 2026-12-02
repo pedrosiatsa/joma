@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOMA Motors | Estética, taller a domicilio, gestoría y compraventa de autos</title>
+<meta name="description" content="JOMA Motors: estética automotriz y taller a domicilio en CDMX y área metropolitana. Limpieza de vestiduras, pulido y encerado, afinación, verificación, asesoría, gestoría y compraventa de autos.">
+<meta property="og:title" content="JOMA Motors">
+<meta property="og:description" content="Estética y taller a domicilio. Asesoría, gestoría y compraventa de autos.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFC400;
+    --yellow-2:#FFD84D;
+    --black:#0d0d0d;
+    --ink:#1b1f2a;
+    --gray:#f4f4f2;
+    --muted:#5b6070;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* Navegación */
+  header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.94);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:baseline;gap:8px;color:#fff;font-weight:900;letter-spacing:1px}
+  .logo .jo{font-size:1.7rem}
+  .logo .jo span{color:var(--yellow)}
+  .logo small{font-size:.7rem;letter-spacing:4px;font-weight:700;color:#ddd}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav ul a{color:#eee;font-weight:600;font-size:.92rem;transition:color .2s}
+  .nav ul a:hover{color:var(--yellow)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+  /* Hero */
+  .hero{background:var(--black);color:#fff;position:relative;overflow:hidden;padding:90px 0 120px}
+  .hero::before{content:"";position:absolute;right:-220px;top:-220px;width:460px;height:460px;border-radius:50%;
+    background:var(--yellow);opacity:.95}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:#fff;
+    clip-path:ellipse(75% 100% at 50% 100%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .tag{display:inline-block;background:var(--yellow);color:var(--black);font-weight:800;font-size:.78rem;
+    letter-spacing:2px;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.08;margin:18px 0}
+  .hero h1 em{font-style:normal;color:var(--yellow);text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.6)}
+  .hero p{color:#cfd2da;font-size:1.08rem;max-width:560px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:800;
+    transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .btn svg{width:20px;height:20px}
+  .btn-wa{background:#25D366;color:#fff}
+  .btn-yellow{background:var(--yellow);color:var(--black)}
+  .btn-outline{border:2px solid #fff;color:#fff}
+  .hero-card{background:#161616;border:1px solid #2a2a2a;border-radius:var(--radius);padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .hero-card h3{color:var(--yellow);font-size:1rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+  .hero-card li{list-style:none;display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #2f2f2f;color:#e8e8e8}
+  .hero-card li:last-child{border-bottom:0}
+  .hero-card li b{color:var(--yellow)}
+
+  /* Secciones */
+  section{padding:80px 0}
+  .head{text-align:center;max-width:720px;margin:0 auto 46px}
+  .head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;color:var(--black)}
+  .head h2 span{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+  .head p{color:var(--muted);margin-top:10px}
+
+  .grid{display:grid;gap:22px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+
+  .card{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid #ececec;
+    box-shadow:0 6px 22px rgba(20,20,40,.06);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,20,40,.1)}
+  .card h3{font-size:1.2rem;font-weight:800;margin-bottom:6px;color:var(--black)}
+  .card .sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+  .icon{width:52px;height:52px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;margin-bottom:16px}
+  .icon svg{width:28px;height:28px;color:var(--black)}
+
+  .price{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed #e2e2e2;font-size:.96rem}
+  .price:last-of-type{border-bottom:0}
+  .price b{font-weight:800;white-space:nowrap}
+  .price b sup{font-size:.6em}
+  .note{margin-top:14px;font-size:.83rem;color:var(--muted);background:var(--gray);padding:10px 14px;border-radius:10px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .split > div:first-child{border-right:1px dashed #e2e2e2;padding-right:20px}
+  .split > div:last-child{padding-left:20px}
+  .split h4{font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+  .bg-gray{background:var(--gray)}
+  .bg-dark{background:var(--black);color:#fff}
+  .bg-dark .head h2{color:#fff}
+  .bg-dark .head p{color:#bfc3cc}
+  .bg-dark .card{background:#151515;border-color:#262626;color:#e8e8e8}
+  .bg-dark .card h3{color:#fff}
+  .bg-dark .card .sub{color:#a9adb8}
+  .bg-dark .card ul{list-style:none}
+  .bg-dark .card li{padding:6px 0 6px 26px;position:relative;font-size:.95rem}
+  .bg-dark .card li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;
+    border-left:3px solid var(--yellow);border-bottom:3px solid var(--yellow);transform:rotate(-45deg)}
+  .bg-dark .card .btn{margin-top:18px;font-size:.9rem;padding:11px 20px}
+
+  /* Pasos */
+  .steps{counter-reset:s}
+  .step{position:relative;padding-top:58px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:28px;width:44px;height:44px;border-radius:50%;
+    background:var(--black);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+  .step.card{padding-top:84px}
+
+  /* Contacto */
+  .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch}
+  .contact-box{background:var(--yellow);border-radius:var(--radius);padding:36px;color:var(--black)}
+  .contact-box h3{font-size:1.8rem;font-weight:900;margin-bottom:8px}
+  .contact-box .phone{font-size:2rem;font-weight:900;margin:16px 0 4px;letter-spacing:1px}
+  .contact-box .btn{margin-top:10px}
+  .contact-box .btn-dark{background:var(--black);color:#fff}
+  .contact-list{display:flex;flex-direction:column;gap:14px}
+  .contact-item{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #ececec;border-radius:14px;padding:18px 20px;
+    transition:border-color .2s}
+  .contact-item:hover{border-color:var(--yellow)}
+  .contact-item .icon{margin:0;flex:0 0 46px;width:46px;height:46px}
+  .contact-item small{display:block;color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+  .contact-item strong{word-break:break-all}
+
+  footer{background:var(--black);color:#9a9ea8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer .logo{justify-content:center;margin-bottom:8px}
+
+  /* Botón flotante WhatsApp */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;
+    display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+  .wa-float svg{width:34px;height:34px;color:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  @media (max-width:900px){
+    .hero .wrap,.contact{grid-template-columns:1fr}
+    .hero::before{display:none}
+    .g3{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--black);flex-direction:column;gap:0;padding:10px 20px 20px}
+    .nav ul.open{display:flex}
+    .nav ul a{display:block;padding:12px 0;border-bottom:1px solid #222}
+    .burger{display:block}
+    .g2,.g3{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .split > div:first-child{border-right:0;padding-right:0;border-bottom:1px dashed #e2e2e2;padding-bottom:10px;margin-bottom:10px}
+    .split > div:last-child{padding-left:0}
+    .hero{padding:60px 0 110px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><span class="jo">JOM<span>A</span></span><small>MOTORS</small></a>
+    <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <ul id="menu" onclick="this.classList.remove('open')">
+      <li><a href="#estetica">Estética</a></li>
+      <li><a href="#taller">Taller y verificación</a></li>
+      <li><a href="#asesoria">Asesoría y compraventa</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag">Servicio a domicilio</span>
+      <h1>Tu auto impecable<br>y en regla, <em>sin salir de casa</em>.</h1>
+      <p>Estética automotriz, afinación y verificación a domicilio. Además te asesoramos en trámites, gestoría y en la compra o venta de tu auto.</p>
+      <div class="cta">
+        <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.7 12 3.7s8.4 3.8 8.4 8.3-3.8 8.2-8.4 8.2z"/></svg>
+          Cotiza por WhatsApp
+        </a>
+        <a class="btn btn-outline" href="tel:+525523305678">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          55 2330 5678
+        </a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Lo que hacemos</h3>
+      <ul>
+        <li><b>&#10003;</b> Limpieza de vestiduras (piel y tela)</li>
+        <li><b>&#10003;</b> Desinfección y lubricación de plásticos</li>
+        <li><b>&#10003;</b> Pulido y encerado</li>
+        <li><b>&#10003;</b> Afinación premium a domicilio</li>
+        <li><b>&#10003;</b> Verificación CDMX, Edo. Méx. y Morelos</li>
+        <li><b>&#10003;</b> Asesoría, gestoría y compraventa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ESTÉTICA -->
+<section id="estetica">
+  <div class="wrap">
+    <div class="head">
+      <h2>Estética <span>a domicilio</span></h2>
+      <p>Vamos hasta tu casa u oficina con todo el equipo. Precios en pesos mexicanos.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11V6a3 3 0 0 1 3-3h1a3 3 0 0 1 3 3v5"/><path d="M3 11h14a2 2 0 0 1 2 2v3H3z"/><path d="M5 16v4M17 16v4"/></svg></div>
+        <h3>Limpieza de vestiduras</h3>
+        <p class="sub">Limpieza profunda de asientos y tapicería.</p>
+        <div class="split">
+          <div>
+            <h4>Piel</h4>
+            <div class="price"><span>5 pasajeros</span><b>$1,300<sup>.00</sup></b></div>
+            <div class="price"><span>7 a 9 pasajeros</span><b>$1,700<sup>.00</sup></b></div>
+          </div>
+          <div>
+            <h4>Tela</h4>
+            <div class="price"><span>5 pasajeros</span><b>$2,000<sup>.00</sup></b></div>
+            <div class="price"><span>7 a 9 pasajeros</span><b>$2,800<sup>.00</sup></b></div>
+          </div>
+        </div>
+        <p class="note">Si tu vehículo es para más pasajeros, requiere cotización.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div>
+        <h3>Pulido y encerado</h3>
+        <p class="sub">Recupera el brillo y protege la pintura.</p>
+        <div class="split">
+          <div>
+            <h4>Auto</h4>
+            <div class="price"><span>Pequeño</span><b>$550<sup>.00</sup></b></div>
+            <div class="price"><span>Mediano</span><b>$650<sup>.00</sup></b></div>
+            <div class="price"><span>Grande</span><b>$750<sup>.00</sup></b></div>
+          </div>
+          <div>
+            <h4>Camioneta</h4>
+            <div class="price"><span>Pequeña</span><b>$650<sup>.00</sup></b></div>
+            <div class="price"><span>Mediana</span><b>$750<sup>.00</sup></b></div>
+            <div class="price"><span>Grande</span><b>$850<sup>.00</sup></b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Desinfección interior</h3>
+        <p class="sub">Eliminamos bacterias y malos olores.</p>
+        <div class="price"><span>Interior completo</span><b>$800<sup>.00</sup></b></div>
+      </div>
+
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7s6 6.3 6 10.8a6 6 0 0 1-12 0C6 9 12 2.7 12 2.7z"/></svg></div>
+        <h3>Lubricación de plásticos</h3>
+        <p class="sub">Hidratación y protección de plásticos.</p>
+        <div class="price"><span>Exterior e interior</span><b>$800<sup>.00</sup></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TALLER -->
+<section id="taller" class="bg-gray">
+  <div class="wrap">
+    <div class="head">
+      <h2>Afinación y <span>verificación</span></h2>
+      <p>Mantenimiento con mecánico a domicilio y verificación vehicular sin filas.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Afinación premium a domicilio</h3>
+        <p class="sub">Revisión y afinación completa donde estés.</p>
+        <div class="price"><span>Mano de obra</span><b>$2,500<sup>.00</sup></b></div>
+        <p class="note">El costo de refacciones requiere cotización según tu vehículo.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>Verificación vehicular</h3>
+        <p class="sub">Nos encargamos de llevar tu auto a verificar.</p>
+        <div class="price"><span>Ciudad de México</span><b>$1,200<sup>.00</sup></b></div>
+        <div class="price"><span>Estado de México</span><b>$1,500<sup>.00</sup></b></div>
+        <div class="price"><span>Estado de Morelos</span><b>$1,700<sup>.00</sup></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASESORÍA / GESTORÍA / COMPRAVENTA -->
+<section id="asesoria" class="bg-dark">
+  <div class="wrap">
+    <div class="head">
+      <h2>Asesoría, gestoría y compraventa</h2>
+      <p>Comprar, vender o regularizar un auto no tiene por qué ser un dolor de cabeza. Te acompañamos en todo el proceso.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h3>Asesoría automotriz</h3>
+        <p class="sub">Decide con información, no a ciegas.</p>
+        <ul>
+          <li>Revisión mecánica antes de comprar</li>
+          <li>Revisión de documentos y adeudos</li>
+          <li>Orientación sobre precio justo</li>
+        </ul>
+        <a class="btn btn-yellow wa-link" data-msg="Hola JOMA Motors, me interesa una asesoría automotriz." href="#" target="_blank" rel="noopener">Pedir asesoría</a>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+        <h3>Gestoría vehicular</h3>
+        <p class="sub">Hacemos el trámite por ti.</p>
+        <ul>
+          <li>Altas, bajas y cambio de propietario</li>
+          <li>Reposición de placas y tarjeta de circulación</li>
+          <li>Pago de tenencias y adeudos</li>
+        </ul>
+        <a class="btn btn-yellow wa-link" data-msg="Hola JOMA Motors, necesito ayuda con un trámite de gestoría vehicular." href="#" target="_blank" rel="noopener">Cotizar trámite</a>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1.5-5h9L18 17"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M8 12l1.5-4h5L16 12"/></svg></div>
+        <h3>Compraventa de autos</h3>
+        <p class="sub">Compra o vende con respaldo.</p>
+        <ul>
+          <li>Te ayudamos a vender tu auto</li>
+          <li>Búsqueda del auto que necesitas</li>
+          <li>Acompañamiento en la operación</li>
+        </ul>
+        <a class="btn btn-yellow wa-link" data-msg="Hola JOMA Motors, me interesa comprar o vender un auto." href="#" target="_blank" rel="noopener">Comprar o vender</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>¿Cómo <span>funciona</span>?</h2>
+    </div>
+    <div class="grid g3 steps">
+      <div class="card step"><h3>Escríbenos</h3><p class="sub">Mándanos un WhatsApp con el servicio que necesitas y los datos de tu vehículo.</p></div>
+      <div class="card step"><h3>Agenda</h3><p class="sub">Te confirmamos precio, día y hora. Vamos a tu domicilio.</p></div>
+      <div class="card step"><h3>Listo</h3><p class="sub">Tu auto queda limpio, afinado o con el trámite resuelto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="bg-gray">
+  <div class="wrap contact">
+    <div class="contact-box">
+      <h3>Agenda tu servicio</h3>
+      <p>Atención por WhatsApp o llamada telefónica.</p>
+      <div class="phone">55 2330 5678</div>
+      <div class="cta">
+        <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-dark" href="tel:+525523305678">Llamar</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item wa-link" href="#" target="_blank" rel="noopener">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.7 12 3.7s8.4 3.8 8.4 8.3-3.8 8.2-8.4 8.2z"/></svg></div>
+        <div><small>WhatsApp</small><strong>+52 1 55 2330 5678</strong></div>
+      </a>
+      <a class="contact-item" href="mailto:jomasesoriautomotriz@gmail.com">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><small>Correo</small><strong>jomasesoriautomotriz@gmail.com</strong></div>
+      </a>
+      <a class="contact-item" href="https://www.facebook.com/JomaCars" target="_blank" rel="noopener">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg></div>
+        <div><small>Facebook</small><strong>JOMA Motors</strong></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><span class="jo">JOM<span style="color:var(--yellow)">A</span></span><small>MOTORS</small></div>
+  <p>Estética, taller a domicilio, asesoría, gestoría y compraventa de autos.</p>
+  <p style="margin-top:6px">&copy; <span id="y"></span> JOMA Motors. Precios sujetos a cambio sin previo aviso.</p>
+</footer>
+
+<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.7 12 3.7s8.4 3.8 8.4 8.3-3.8 8.2-8.4 8.2z"/></svg>
+</a>
+
+<script>
+  // Número de WhatsApp (formato internacional, solo dígitos)
+  const WA_NUMBER = "5215523305678";
+  const DEFAULT_MSG = "Hola JOMA Motors, me gustaría cotizar un servicio.";
+  document.querySelectorAll(".wa-link").forEach(a => {
+    const msg = a.dataset.msg || DEFAULT_MSG;
+    a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  });
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
